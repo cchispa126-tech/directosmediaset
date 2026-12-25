@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directos Mediaset</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1e3c72, #2a5298);
+      background-size: 400% 400%;
+      animation: fondoAnimado 15s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -20%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(120, 180, 255, 0.35), transparent 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: flotar 10s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -20%;
+      right: -10%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(255, 100, 180, 0.3), transparent 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: flotar 12s ease-in-out infinite reverse;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
+    .reloj {
+      position: relative;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff, #a8d0ff, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloTitulo 3s linear infinite;
+      text-shadow: 0 0 30px rgba(120, 180, 255, 0.4);
+    }
+
+    @keyframes brilloTitulo {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .subtitulo {
+      position: relative;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .boton {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .boton::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .boton:hover::before {
+      left: 100%;
+    }
+
+    .boton:hover {
+      transform: translateY(-4px) scale(1.02);
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 30px rgba(120, 180, 255, 0.4);
+    }
+
+    .boton:active {
+      transform: translateY(-1px) scale(1);
+    }
+
+    /* Icono del canal con su color */
+    .icono {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--color-canal, rgba(255,255,255,0.15));
+      box-shadow: 0 0 14px var(--color-canal, rgba(255,255,255,0.3));
+    }
+
+    .icono svg {
+      width: 24px;
+      height: 24px;
+      color: #ffffff;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+    }
+
+    .nombre {
+      flex: 1;
+      text-align: left;
+    }
+
+    /* Punto rojo EN DIRECTO */
+    .directo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ff4d4d;
+      white-space: nowrap;
+    }
+
+    .punto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff2d2d;
+      box-shadow: 0 0 8px #ff2d2d;
+      animation: pulsar 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulsar {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .pie {
+      position: relative;
+      z-index: 1;
+      margin-top: 30px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .subtitulo {
+        font-size: 0.85rem;
+        margin-bottom: 22px;
+      }
+
+      .boton {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        gap: 10px;
+      }
+
+      .icono {
+        width: 38px;
+        height: 38px;
+      }
+
+      .icono svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .directo {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reloj" id="reloj">--:--:--</div>
+
+  <h1>Directos Mediaset</h1>
+  <p class="subtitulo">Elige tu canal y disfruta en directo</p>
+
+  <div class="contenedor">
+
+    <!-- BOING -->
+    <a class="boton" href="https://www.mediasetinfinity.es/directo/boing/" target="_blank" rel="noopener noreferrer" style="--color-canal:#ff7a00;">
+      <span class="icono">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3l4 4 4-4" />
+        </svg>
+      </span>
+      <span class="nombre">BOING</span>
+      <span class="directo"><span class="punto"></span>EN DIRECTO</span>
+    </a>
+
+    <!-- DIVINITY -->
+    <a class="boton" href="https://www.mediasetinfinity.es/directo/divinity/" target="_blank" rel="noopener noreferrer" style="--color-canal:#e91e8c;">
+      <span class="icono">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3l4 4 4-4" />
+        </svg>
+      </span>
+      <span class="nombre">DIVINITY</span>
+      <span class="directo"><span class="punto"></span>EN DIRECTO</span>
+    </a>
+
+    <!-- BEMAD -->
+    <a class="boton" href="https://www.mediasetinfinity.es/directo/bemad/" target="_blank" rel="noopener noreferrer" style="--color-canal:#00b8a9;">
+      <span class="icono">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3l4 4 4-4" />
+        </svg>
+      </span>
+      <span class="nombre">BEMAD</span>
+      <span class="directo"><span class="punto"></span>EN DIRECTO</span>
+    </a>
+
+    <!-- FDF -->
+    <a class="boton" href="https://www.mediasetinfinity.es/directo/fdf/" target="_blank" rel="noopener noreferrer" style="--color-canal:#7b2ff7;">
+      <span class="icono">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3l4 4 4-4" />
+        </svg>
+      </span>
+      <span class="nombre">FDF</span>
+      <span class="directo"><span class="punto"></span>EN DIRECTO</span>
+    </a>
+
+    <!-- ENERGY -->
+    <a class="boton" href="https://www.mediasetinfinity.es/directo/energy/" target="_blank" rel="noopener noreferrer" style="--color-canal:#00c853;">
+      <span class="icono">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3l4 4 4-4" />
+        </svg>
+      </span>
+      <span class="nombre">ENERGY</span>
+      <span class="directo"><span class="punto"></span>EN DIRECTO</span>
+    </a>
+
+    <!-- LA CUATRO -->
+    <a class="boton" href="https://www.mediasetinfinity.es/directo/cuatro/" target="_blank" rel="noopener noreferrer" style="--color-canal:#2ecc71;">
+      <span class="icono">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3l4 4 4-4" />
+        </svg>
+      </span>
+      <span class="nombre">LA CUATRO</span>
+      <span class="directo"><span class="punto"></span>EN DIRECTO</span>
+    </a>
+
+    <!-- TELECINCO -->
+    <a class="boton" href="https://www.mediasetinfinity.es/directo/telecinco/" target="_blank" rel="noopener noreferrer" style="--color-canal:#0099ff;">
+      <span class="icono">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="13" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 3l4 4 4-4" />
+        </svg>
+      </span>
+      <span class="nombre">TELECINCO</span>
+      <span class="directo"><span class="punto"></span>EN DIRECTO</span>
+    </a>
+
+  </div>
+
+  <p class="pie">Los enlaces se abren en una pestaña nueva</p>
+
+  <script>
+    function actualizarReloj() {
+      const ahora = new Date();
+      const horas = String(ahora.getHours()).padStart(2, '0');
+      const minutos = String(ahora.getMinutes()).padStart(2, '0');
+      const segundos = String(ahora.getSeconds()).padStart(2, '0');
+      document.getElementById('reloj').textContent = horas + ':' + minutos + ':' + segundos;
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+  </script>
+
+</body>
+</html>
